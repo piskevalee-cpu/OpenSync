@@ -19,6 +19,14 @@ test('security: setup admin, users, game', async () => {
   assert.ok(game.id);
 });
 
+test('security: safeRelPath rejects Windows drive letters and UNC paths', async () => {
+  const { safeRelPath } = await import('../server/storage.js');
+  for (const p of ['C:/Windows/Temp/pwn.txt', 'C:\\Windows\\Temp', '//server/share/x', '../../etc/passwd']) {
+    assert.equal(safeRelPath(p), null, `must reject ${p}`);
+  }
+  assert.equal(safeRelPath('saves/slot1.sav'), 'saves/slot1.sav');
+});
+
 test('security: admin routes reject regular users (403) and anonymous (401)', async () => {
   const anon = {};
   const routes = [

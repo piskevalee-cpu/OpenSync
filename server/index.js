@@ -27,6 +27,30 @@ const APP_VERSION = JSON.parse(readFileSync(new URL('../package.json', import.me
 const app = express();
 
 app.disable('x-powered-by');
+app.use((_req, res, next) => {
+  res.setHeader('X-Content-Type-Options', 'nosniff');
+  res.setHeader('Referrer-Policy', 'same-origin');
+  next();
+});
+// Reject cross-site requests, including top-level GET navigations that carry
+// SameSite=Lax cookies (e.g. /api/games/:id/download).
+app.use((req, res, next) => {
+  const origin = req.headers.origin;
+  if (origin) {
+    try {
+      if (new URL(origin).host !== req.headers.host) {
+        return res.status(403).json({ error: 'cross-origin request blocked' });
+      }
+    } catch {
+      return res.status(403).json({ error: 'cross-origin request blocked' });
+    }
+  }
+  const fetchSite = req.headers['sec-fetch-site'];
+  if (fetchSite && fetchSite !== 'same-origin' && fetchSite !== 'none' && req.headers.cookie) {
+    return res.status(403).json({ error: 'cross-site request blocked' });
+  }
+  next();
+});
 app.use(express.json({ limit: '8mb' }));
 app.use(attachUser);
 

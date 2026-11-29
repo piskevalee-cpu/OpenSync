@@ -1,6 +1,6 @@
 import { Router } from 'express';
 import { createReadStream, existsSync } from 'node:fs';
-import { readdir, stat, writeFile } from 'node:fs/promises';
+import { readdir, rm, stat, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { receiveChunk } from '../chunked.js';
 import { CHUNK_SIZE } from '../config.js';
@@ -139,8 +139,15 @@ gamesRouter.post('/:id/cover', async (req, res, next) => {
       chunks.push(chunk);
     }
     const buf = Buffer.concat(chunks);
+    const png = buf[0] === 0x89 && buf[1] === 0x50 && buf[2] === 0x4e && buf[3] === 0x47;
+    const jpg = buf[0] === 0xff && buf[1] === 0xd8 && buf[2] === 0xff;
+    if (contentType === 'image/png' ? !png : !jpg) {
+      return res.status(400).json({ error: 'cover bytes do not match the declared image type' });
+    }
     const isPng = contentType === 'image/png';
     const file = gameCoverPath(game.id).replace(/\.(jpg|png)$/, isPng ? '.png' : '.jpg');
+    const stale = gameCoverPath(game.id).replace(/\.(jpg|png)$/, isPng ? '.jpg' : '.png');
+    await rm(stale, { force: true });
     await writeFile(file, buf);
     database.prepare('UPDATE games SET cover = ? WHERE id = ?').run(`/api/games/${game.id}/cover`, game.id);
     res.json({ ok: true, cover: `/api/games/${game.id}/cover` });
@@ -298,10 +305,17 @@ gamesRouter.post('/:id/files', async (req, res, next) => {
             const db = getDb();
             const currentGame = db.prepare('SELECT status FROM games WHERE id = ?').get(game.id);
             if (!currentGame || currentGame.status !== 'processing') return;
+            // A new upload may have started during the 2s delay; never purge its parts.
+            try {
+              const pending = await readdir(gameUploadsDir(game.id), { recursive: true, withFileTypes: true });
+              if (pending.length > 0) return;
+            } catch {
+              return;
+            }
             const filesDir = gameFilesDir(game.id);
             let hasFiles = false;
             try {
-              const entries = await readdir(filesDir, { withFileTypes: true });
+              const entries = await readdir(filesDir, { recursive: true, withFileTypes: true });
               hasFiles = entries.some((e) => e.isFile());
             } catch {
               hasFiles = false;

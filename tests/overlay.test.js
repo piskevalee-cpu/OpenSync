@@ -67,9 +67,17 @@ test('overlay: client-supplied deletions are validated against clean manifest', 
   const { cookie } = await register(srv.base, 'overlay_del');
   const game = await createGame(srv.base, cookie, 'DelCheck', [{ path: 'real.bin', data: 'x' }]);
 
-  const done = await syncComplete(srv.base, cookie, game.id, ['real.bin', '../not-a-path', 'nonexistent.bin']);
+  const done = await syncComplete(srv.base, cookie, game.id, ['real.bin', '../not-a-path', 'nonexistent.bin'], true);
   const { overlay } = await done.json();
   assert.equal(overlay.deletions, 1);
+});
+
+test('overlay: >50% deletions require force even for single-file games', async () => {
+  const { cookie } = await register(srv.base, 'overlay_del_guard');
+  const game = await createGame(srv.base, cookie, 'DelGuard', [{ path: 'only.bin', data: 'x' }]);
+  const blocked = await syncComplete(srv.base, cookie, game.id, ['only.bin']);
+  assert.equal(blocked.status, 400);
+  assert.match((await blocked.json()).error, /too many deletions/);
 });
 
 test('overlay: reset deletes my overlay and it no longer affects downloads', async () => {

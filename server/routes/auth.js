@@ -11,6 +11,38 @@ import { cleanUsername, MAX_USERNAME_LENGTH, normalizeUsername } from '../userna
 export const authRouter = Router();
 
 const MAX_PFP = 8 * 1024 * 1024;
+const LOGIN_WINDOW_MS = 5 * 60 * 1000;
+const LOGIN_MAX_FAILURES = 10;
+const loginFailures = new Map();
+const DUMMY_HASH = hashPassword('not-a-real-account');
+
+function loginThrottleKey(req, username) {
+  return `${req.ip || 'unknown'}:${normalizeUsername(username) || ''}`;
+}
+
+function tooManyLoginFailures(key) {
+  const rec = loginFailures.get(key);
+  if (!rec) return false;
+  if (Date.now() - rec.first >= LOGIN_WINDOW_MS) {
+    loginFailures.delete(key);
+    return false;
+  }
+  return rec.count >= LOGIN_MAX_FAILURES;
+}
+
+function noteLoginFailure(key) {
+  const now = Date.now();
+  const rec = loginFailures.get(key);
+  if (!rec || now - rec.first >= LOGIN_WINDOW_MS) loginFailures.set(key, { count: 1, first: now });
+  else rec.count += 1;
+}
+
+function validImageBytes(buf, contentType) {
+  if (buf.length === 0 || buf.length > MAX_PFP) return false;
+  const png = buf[0] === 0x89 && buf[1] === 0x50 && buf[2] === 0x4e && buf[3] === 0x47;
+  const jpg = buf[0] === 0xff && buf[1] === 0xd8 && buf[2] === 0xff;
+  return contentType === 'image/png' ? png : contentType === 'image/jpeg' ? jpg : false;
+}
 
 function pfpOf(user) {
   return user.pfp || DEFAULT_PFP_URL;
@@ -20,11 +52,7 @@ function parsePfpDataUrl(dataUrl) {
   const m = /^data:(image\/(?:jpeg|png));base64,([A-Za-z0-9+/=]+)$/.exec(String(dataUrl || ''));
   if (!m) return null;
   const buf = Buffer.from(m[2], 'base64');
-  if (buf.length === 0 || buf.length > MAX_PFP) return null;
-  const pngMagic = buf[0] === 0x89 && buf[1] === 0x50 && buf[2] === 0x4e && buf[3] === 0x47;
-  const jpgMagic = buf[0] === 0xff && buf[1] === 0xd8 && buf[2] === 0xff;
-  if (m[1] === 'image/png' && !pngMagic) return null;
-  if (m[1] === 'image/jpeg' && !jpgMagic) return null;
+  if (!validImageBytes(buf, m[1])) return null;
   return { buf, isPng: m[1] === 'image/png' };
 }
 
@@ -42,9 +70,12 @@ async function setPfp(req, res) {
     chunks.push(chunk);
   }
   const buf = Buffer.concat(chunks);
+  if (!validImageBytes(buf, contentType)) return res.status(400).json({ error: 'pfp bytes do not match the declared image type' });
   const isPng = contentType === 'image/png';
   const file = userPfpPath(req.user.id).replace(/\.(jpg|png)$/, isPng ? '.png' : '.jpg');
+  const stale = userPfpPath(req.user.id).replace(/\.(jpg|png)$/, isPng ? '.jpg' : '.png');
   await mkdir(path.dirname(file), { recursive: true });
+  await rm(stale, { force: true });
   await writeFile(file, buf);
   database.prepare('UPDATE users SET pfp = ? WHERE id = ?').run(`/api/auth/users/${req.user.id}/pfp`, req.user.id);
   res.json({ ok: true, pfp: `/api/auth/users/${req.user.id}/pfp` });
@@ -94,7 +125,7 @@ authRouter.post('/register', async (req, res) => {
     }
   }
   const user = database.prepare('SELECT id, username, role, created_at, pfp, session_version FROM users WHERE id = ?').get(info.lastInsertRowid);
-  res.setHeader('Set-Cookie', createSessionCookie(user));
+  res.setHeader('Set-Cookie', createSessionCookie(user, req));
   res.status(201).json({ user: { ...user, pfp: pfpOf(user) } });
 });
 
@@ -104,12 +135,21 @@ authRouter.post('/login', (req, res) => {
   if (typeof username !== 'string' || typeof password !== 'string') {
     return res.status(400).json({ error: 'username and password required' });
   }
+  const key = loginThrottleKey(req, username);
+  if (tooManyLoginFailures(key)) {
+    res.setHeader('Retry-After', '300');
+    return res.status(429).json({ error: 'too many failed logins; try again later' });
+  }
   const user = database.prepare('SELECT * FROM users WHERE username_norm = ?').get(normalizeUsername(username) || '');
-  if (!user || !verifyPassword(password, user.password_hash)) {
+  // Always run scrypt so unknown usernames are not distinguishable by timing.
+  const valid = verifyPassword(password, user ? user.password_hash : DUMMY_HASH);
+  if (!user || !valid) {
+    noteLoginFailure(key);
     return res.status(401).json({ error: 'invalid username or password' });
   }
+  loginFailures.delete(key);
   const safe = { id: user.id, username: user.username, role: user.role, created_at: user.created_at, pfp: pfpOf(user), session_version: user.session_version };
-  res.setHeader('Set-Cookie', createSessionCookie(user));
+  res.setHeader('Set-Cookie', createSessionCookie(user, req));
   res.json({ user: safe });
 });
 

@@ -2,7 +2,7 @@ import { Router } from 'express';
 import { getDb, now } from '../db.js';
 import { loadManifest } from '../manifest.js';
 import { effectiveFiles } from '../overlay.js';
-import { gameFilesDir, overlayDir } from '../storage.js';
+import { gameFilesDir, overlayDir, safeRelPath } from '../storage.js';
 import { requireAuth } from '../security.js';
 import { streamZipFiles } from '../zip.js';
 import path from 'node:path';
@@ -43,13 +43,21 @@ downloadRouter.get('/:id/download', async (req, res, next) => {
     res.setHeader('Content-Disposition', `attachment; filename="${slugFor(game.name)}.zip"`);
     res.flushHeaders();
 
-    const entries = files.map((f) => ({
-      path: f.path,
-      absPath:
-        f.source === 'overlay'
-          ? path.join(overlayDir(req.user.id, gameId), f.path)
-          : path.join(gameFilesDir(gameId), f.path),
-    }));
+    const entries = [];
+    for (const f of files) {
+      const safe = safeRelPath(f.path);
+      if (!safe) {
+        console.error('[opensync] refusing unsafe download entry:', JSON.stringify(f.path));
+        continue;
+      }
+      entries.push({
+        path: safe,
+        absPath: f.source === 'overlay'
+          ? path.join(overlayDir(req.user.id, gameId), safe)
+          : path.join(gameFilesDir(gameId), safe),
+      });
+    }
+    if (entries.length === 0) return res.status(404).json({ error: 'game has no safe files' });
 
     getDb()
       .prepare('INSERT INTO downloads (user_id, game_id, created_at) VALUES (?, ?, ?)')

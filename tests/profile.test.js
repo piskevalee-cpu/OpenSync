@@ -102,7 +102,7 @@ test('profile: pfp works even when the user has no storage dir yet', async () =>
   const fresh = await register(srv.base, 'pfp_fresh');
   const posted = await fetch(`${srv.base}/api/auth/me/pfp`, {
     method: 'POST',
-    headers: { ...headers(fresh.cookie), 'content-type': 'image/jpeg' },
+    headers: { ...headers(fresh.cookie), 'content-type': 'image/png' },
     body: new Uint8Array(PNG),
   });
   assert.equal(posted.status, 200, await posted.text());

@@ -72,6 +72,20 @@ first_ip() {
 url_for() { printf 'http://%s:%s' "$(first_ip)" "${1:-$DEFAULT_PORT}"; }
 
 # ---- service state -----------------------------------------------------------
+# Only trust a pidfile entry when it is numeric and actually points at our server.
+# A poisoned pidfile must never become a target for kill.
+pid_is_ours() {
+  case "$PID" in
+    ''|*[!0-9]*) return 1 ;;
+  esac
+  local cmd
+  cmd=$(ps -p "$PID" -o command= 2>/dev/null || true)
+  case "$cmd" in
+    *server/index.js*) return 0 ;;
+    *) return 1 ;;
+  esac
+}
+
 # Sets globals: STATE (active|starting|external|stale|down), PID, PORT.
 service_state() {
   STATE=down; PID=""; PORT="$DEFAULT_PORT"
@@ -79,10 +93,11 @@ service_state() {
     PID=$(sed -n '1p' "$PIDFILE" 2>/dev/null || true)
     PORT=$(sed -n '2p' "$PIDFILE" 2>/dev/null || true)
     PORT="${PORT:-$DEFAULT_PORT}"
-    if [ -n "$PID" ] && kill -0 "$PID" 2>/dev/null; then
+    if [ -n "$PID" ] && kill -0 "$PID" 2>/dev/null && pid_is_ours; then
       if health_ok "$PORT"; then STATE=active; else STATE=starting; fi
     else
       STATE=stale
+      PID=""
     fi
   elif health_ok "$PORT"; then
     STATE=external
@@ -102,6 +117,10 @@ cmd_start() {
   if [ "$STATE" = active ]; then
     ok "opensync is already active (pid $PID) — $(url_for "$PORT")"
     return 0
+  fi
+  if [ "$STATE" = starting ]; then
+    err "opensync is already starting (pid $PID) — refusing a second instance."
+    return 1
   fi
   if health_ok "$port"; then
     err "something is already answering on port $port (health ok) — refusing to start."

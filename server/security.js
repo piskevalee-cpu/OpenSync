@@ -49,13 +49,19 @@ export function verifySession(token) {
   return payload;
 }
 
-export function createSessionCookie(user) {
-  const token = signSession({ uid: user.id, sv: user.session_version ?? 0, exp: Date.now() + SESSION_TTL });
-  return `${COOKIE_NAME}=${token}; Path=/; HttpOnly; SameSite=Lax; Max-Age=${Math.floor(SESSION_TTL / 1000)}`;
+function cookieSecure(req) {
+  if (!req) return '';
+  const proto = String(req.headers?.['x-forwarded-proto'] || '').split(',')[0].trim();
+  return req.secure || proto === 'https' ? ' Secure;' : '';
 }
 
-export function clearSessionCookie() {
-  return `${COOKIE_NAME}=; Path=/; HttpOnly; SameSite=Lax; Max-Age=0`;
+export function createSessionCookie(user, req) {
+  const token = signSession({ uid: user.id, sv: user.session_version ?? 0, exp: Date.now() + SESSION_TTL });
+  return `${COOKIE_NAME}=${token}; Path=/; HttpOnly; SameSite=Lax${cookieSecure(req)}; Max-Age=${Math.floor(SESSION_TTL / 1000)}`;
+}
+
+export function clearSessionCookie(req) {
+  return `${COOKIE_NAME}=; Path=/; HttpOnly; SameSite=Lax${cookieSecure(req)}; Max-Age=0`;
 }
 
 function decodeCookieVal(v) {

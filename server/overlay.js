@@ -224,7 +224,10 @@ export async function rebuildOverlayManifest(userId, gameId) {
     }
   }
   await walk('');
-  if (partRemovals.length > 0) await Promise.all(partRemovals);
+  if (partRemovals.length > 0) {
+    await Promise.all(partRemovals);
+    clearInFlightHashes(dir);
+  }
 
   const files = new Array(entries.length);
   const statWorkers = Math.min(STAT_CONCURRENCY, entries.length);

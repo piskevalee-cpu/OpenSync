@@ -129,10 +129,10 @@ export async function uploadOverlayFile(base, cookie, gameId, path, data, declar
   });
 }
 
-export async function syncComplete(base, cookie, gameId, deletions) {
+export async function syncComplete(base, cookie, gameId, deletions, force = false) {
   return fetch(`${base}/api/games/${gameId}/sync/complete`, {
     method: 'POST',
     headers: { ...headers(cookie), 'content-type': 'application/json' },
-    body: JSON.stringify({ deletions }),
+    body: JSON.stringify({ deletions, force }),
   });
 }

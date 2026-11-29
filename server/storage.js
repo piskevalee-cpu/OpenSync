@@ -54,9 +54,12 @@ export function safeRelPath(relPath) {
   if (typeof relPath !== 'string' || relPath.length === 0) return null;
   if (relPath.includes('\0')) return null;
   if (relPath.includes('\\')) return null;
+  // Windows drive letters (C:/x) are not POSIX-absolute but path.resolve on
+  // Windows treats them as absolute, escaping the storage root.
+  if (/^[A-Za-z]:/.test(relPath) || relPath.includes(':')) return null;
   const norm = path.posix.normalize(relPath);
   if (norm === '.' || norm === '..' || norm.startsWith('../')) return null;
-  if (path.posix.isAbsolute(norm)) return null;
+  if (path.posix.isAbsolute(norm) || path.win32.isAbsolute(norm)) return null;
   if (norm.startsWith('/')) return null;
   return norm;
 }

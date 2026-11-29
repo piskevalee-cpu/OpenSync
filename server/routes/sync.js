@@ -114,7 +114,7 @@ syncRouter.post('/:id/sync/complete', async (req, res, next) => {
     }
 
     const cleanCount = clean?.files?.length ?? 0;
-    if (valid.length > Math.ceil(cleanCount / 2) && force !== true) {
+    if (valid.length > cleanCount / 2 && force !== true) {
       return res.status(400).json({ error: `too many deletions (${valid.length} of ${cleanCount} files); pass force: true to confirm` });
     }
 

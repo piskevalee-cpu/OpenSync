@@ -3,6 +3,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { DatabaseSync } from 'node:sqlite';
 import { DB_PATH, GAMES_ROOT, USERS_ROOT, STORAGE_ROOT } from './config.js';
+import { normalizeUsername } from './usernames.js';
 
 const MIGRATIONS = [
   `
@@ -169,6 +170,13 @@ export function migrate(database = db) {
   for (let v = applied + 1; v <= MIGRATIONS.length; v += 1) {
     database.exec(MIGRATIONS[v - 1]);
     database.prepare('INSERT INTO _migrations (version) VALUES (?)').run(v);
+  }
+  // Migration 3 used SQLite lower(), which is ASCII-only. Re-normalize with the
+  // same Unicode-aware helper used by register/login so legacy rows remain reachable.
+  const updateNorm = database.prepare('UPDATE users SET username_norm = ? WHERE id = ?');
+  for (const user of database.prepare('SELECT id, username, username_norm FROM users').all()) {
+    const norm = normalizeUsername(user.username);
+    if (norm && norm !== user.username_norm) updateNorm.run(norm, user.id);
   }
 }
 
