@@ -45,6 +45,7 @@ function makeFixture() {
   );
   cpSync(path.join(ROOT, 'server/db.js'), path.join(dir, 'server/db.js'));
   cpSync(path.join(ROOT, 'server/config.js'), path.join(dir, 'server/config.js'));
+  cpSync(path.join(ROOT, 'server/usernames.js'), path.join(dir, 'server/usernames.js'));
   writeFileSync(
     path.join(dir, 'server/index.js'),
     `import http from 'node:http';
