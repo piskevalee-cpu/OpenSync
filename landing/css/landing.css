@@ -58,6 +58,11 @@ button {
   outline-offset: 2px;
 }
 
+::selection {
+  background: var(--signal);
+  color: #0a140d;
+}
+
 /* ---------- Header & Release Strip ---------- */
 
 .topbar {
@@ -70,19 +75,16 @@ button {
   border-bottom: 1px solid var(--hairline);
 }
 
+/* Header content is one centered cluster: nav + actions in the middle. */
 .topbar-inner {
   max-width: 1200px;
   margin: 0 auto;
   height: 60px;
   padding: 0 28px;
-  display: grid;
-  grid-template-columns: 1fr auto 1fr;
+  display: flex;
   align-items: center;
-  gap: 16px;
-}
-
-.topbar-spacer {
-  min-width: 0;
+  justify-content: center;
+  gap: 28px;
 }
 
 .nav {
@@ -109,7 +111,7 @@ button {
 .topbar-actions {
   display: flex;
   align-items: center;
-  justify-content: flex-end;
+  justify-content: center;
   gap: 8px;
 }
 
@@ -623,7 +625,7 @@ button {
 }
 
 .game-tile:hover .tile-meta strong {
-  color: #ffffff;
+  color: var(--signal);
 }
 
 .tile-meta span {
@@ -1090,8 +1092,7 @@ button {
 }
 
 @media (max-width: 680px) {
-  .topbar-inner { padding: 0 14px; grid-template-columns: 1fr auto; gap: 8px; }
-  .topbar-spacer { display: none; }
+  .topbar-inner { padding: 8px 14px; height: auto; min-height: 60px; flex-wrap: wrap; gap: 6px 14px; }
   .nav { justify-content: flex-start; gap: 2px; }
   .nav a { padding: 6px 10px; font-size: 13px; }
   .hero { padding: 48px 16px 56px; min-height: 0; }
