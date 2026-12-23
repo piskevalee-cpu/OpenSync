@@ -58,9 +58,9 @@
         <p class="hero-subtitle">Store games as plain directories on your own server. Stream uncompressed builds across LAN and sync every save diff per player automatically.</p>
 
         <div class="hero-ctas">
-          <a class="pill-btn pill-solid" href="#install">
-            <span id="hero-download-label">Download v0.5.0</span>
-            <svg viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+          <a class="pill-btn pill-solid dl-swap" href="#install">
+            <span class="dl-swap-label" id="hero-download-label">Download v0.5.0</span>
+            <svg class="dl-swap-icon" viewBox="0 0 20 20" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
               <path d="M10 3v9m0 0l-3.5-3.5M10 12l3.5-3.5M4 15.5h12" stroke-linecap="round" stroke-linejoin="round"/>
             </svg>
           </a>
@@ -144,21 +144,11 @@
           <p>Install the native Linux, macOS, or Windows client and connect to any server on your network.</p>
 
           <div class="player-tabs" role="tablist" aria-label="Download latest launcher package">
-            <a class="pill-btn pill-tonal mode-pill is-active" role="tab" aria-selected="true" data-player="appimage" href="https://github.com/piskevalee-cpu/OpenSync/releases/download/v0.5.0/OpenSync_Launcher_0.5.0_amd64.AppImage" download>
-              <span>Appimage</span>
-            </a>
-            <a class="pill-btn pill-tonal mode-pill" role="tab" aria-selected="false" data-player="flatpak" href="https://github.com/piskevalee-cpu/OpenSync/releases/download/v0.5.0/OpenSync_Launcher_0.5.0_amd64.flatpak" download>
-              <span>Flatpak</span>
-            </a>
-            <a class="pill-btn pill-tonal mode-pill" role="tab" aria-selected="false" data-player="windows" href="https://github.com/piskevalee-cpu/OpenSync/releases/download/v0.5.0/OpenSync_Launcher_0.5.0_x64.exe" download>
-              <span>Windows</span>
-            </a>
-            <a class="pill-btn pill-tonal mode-pill" role="tab" aria-selected="false" data-player="macos-arm64" href="https://github.com/piskevalee-cpu/OpenSync/releases/download/v0.5.0/OpenSync_Launcher_0.5.0_aarch64.dmg" download>
-              <span>macOS (ARM64)</span>
-            </a>
-            <a class="pill-btn pill-tonal mode-pill" role="tab" aria-selected="false" data-player="macos-x64" href="https://github.com/piskevalee-cpu/OpenSync/releases/download/v0.5.0/OpenSync_Launcher_0.5.0_x86_64.dmg" download>
-              <span>macOS (Intel)</span>
-            </a>
+            <a class="pill-btn pill-tonal mode-pill dl-swap is-active" role="tab" aria-selected="true" data-player="appimage" href="https://github.com/piskevalee-cpu/OpenSync/releases/download/v0.5.0/OpenSync_Launcher_0.5.0_amd64.AppImage" download><span class="dl-swap-label">Appimage</span><svg class="dl-swap-icon" viewBox="0 0 20 20" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M10 3v9m0 0l-3.5-3.5M10 12l3.5-3.5M4 15.5h12" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+            <a class="pill-btn pill-tonal mode-pill dl-swap" role="tab" aria-selected="false" data-player="flatpak" href="https://github.com/piskevalee-cpu/OpenSync/releases/download/v0.5.0/OpenSync_Launcher_0.5.0_amd64.flatpak" download><span class="dl-swap-label">Flatpak</span><svg class="dl-swap-icon" viewBox="0 0 20 20" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M10 3v9m0 0l-3.5-3.5M10 12l3.5-3.5M4 15.5h12" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+            <a class="pill-btn pill-tonal mode-pill dl-swap" role="tab" aria-selected="false" data-player="windows" href="https://github.com/piskevalee-cpu/OpenSync/releases/download/v0.5.0/OpenSync_Launcher_0.5.0_x64.exe" download><span class="dl-swap-label">Windows</span><svg class="dl-swap-icon" viewBox="0 0 20 20" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M10 3v9m0 0l-3.5-3.5M10 12l3.5-3.5M4 15.5h12" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+            <a class="pill-btn pill-tonal mode-pill dl-swap" role="tab" aria-selected="false" data-player="macos-arm64" href="https://github.com/piskevalee-cpu/OpenSync/releases/download/v0.5.0/OpenSync_Launcher_0.5.0_aarch64.dmg" download><span class="dl-swap-label">macOS (ARM64)</span><svg class="dl-swap-icon" viewBox="0 0 20 20" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M10 3v9m0 0l-3.5-3.5M10 12l3.5-3.5M4 15.5h12" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+            <a class="pill-btn pill-tonal mode-pill dl-swap" role="tab" aria-selected="false" data-player="macos-x64" href="https://github.com/piskevalee-cpu/OpenSync/releases/download/v0.5.0/OpenSync_Launcher_0.5.0_x86_64.dmg" download><span class="dl-swap-label">macOS (Intel)</span><svg class="dl-swap-icon" viewBox="0 0 20 20" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M10 3v9m0 0l-3.5-3.5M10 12l3.5-3.5M4 15.5h12" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
           </div>
 
         </div>

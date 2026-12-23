@@ -143,7 +143,6 @@ button {
 }
 
 .pill-solid:hover {
-  transform: translateY(-1.5px);
   background: #ffffff;
   box-shadow: 0 8px 24px rgba(125, 250, 155, 0.16), 0 4px 12px rgba(0, 0, 0, 0.4);
 }
@@ -155,7 +154,6 @@ button {
 }
 
 .pill-tonal:hover {
-  transform: translateY(-1.5px);
   background: var(--pill-tonal-hover);
   border-color: var(--hairline-hover);
   box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
@@ -583,7 +581,6 @@ button {
   background: rgba(125, 250, 155, 0.92);
   border-color: transparent;
   color: #090a0d;
-  transform: translate(-50%, -50%) scale(1.08);
 }
 
 .tile-meta {
@@ -695,12 +692,50 @@ button {
   font-variant-numeric: tabular-nums;
 }
 
-/* Platform pills are download links: hovering one fills it OpenSync green. */
-.player-tabs .mode-pill:hover,
-.player-tabs .mode-pill:focus-visible {
+/* Download pills morph label → centered download icon on hover, filling
+   OpenSync green. Label and icon share one grid cell, so the pill's size
+   never changes and neighbours never jump. */
+.dl-swap {
+  display: inline-grid;
+  place-items: center;
+}
+
+.dl-swap > * {
+  grid-area: 1 / 1;
+}
+
+.dl-swap .dl-swap-label {
+  transition: opacity 0.2s var(--ease), transform 0.2s var(--ease), filter 0.2s var(--ease);
+}
+
+.dl-swap .dl-swap-icon {
+  opacity: 0;
+  transform: scale(0.65);
+  transition: opacity 0.22s var(--ease), transform 0.28s var(--ease);
+}
+
+.dl-swap:hover,
+.dl-swap:focus-visible {
   background: var(--signal);
   border-color: var(--signal);
   color: #0a140d;
+}
+
+.dl-swap:hover .dl-swap-label,
+.dl-swap:focus-visible .dl-swap-label {
+  opacity: 0;
+  transform: translateY(3px) scale(0.94);
+  filter: blur(2px);
+}
+
+.dl-swap:hover .dl-swap-icon,
+.dl-swap:focus-visible .dl-swap-icon {
+  opacity: 1;
+  transform: none;
+}
+
+.player-tabs .mode-pill.dl-swap {
+  grid-template-columns: 1fr;
 }
 
 .install-track h2 {
@@ -956,7 +991,6 @@ button {
   opacity: 1;
   background: var(--pill-tonal);
   border-color: var(--hairline);
-  transform: translateY(-1.5px);
 }
 
 @keyframes logos-slide {
