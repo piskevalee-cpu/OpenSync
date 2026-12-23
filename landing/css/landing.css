@@ -113,74 +113,6 @@ button {
   gap: 8px;
 }
 
-.announce-bar {
-  border-top: 1px solid rgba(255, 255, 255, 0.055);
-  background: rgba(255, 255, 255, 0.02);
-  padding: 7px 40px 7px 20px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  position: relative;
-}
-
-.announce-bar[hidden] {
-  display: none;
-}
-
-.announce-link {
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
-  font-size: 13px;
-  color: var(--ink-muted);
-}
-
-.announce-link:hover .announce-text {
-  color: var(--ink);
-}
-
-.announce-link:hover .arrow-right {
-  transform: translateX(4px);
-}
-
-.announce-tag {
-  flex-shrink: 0;
-  white-space: nowrap;
-  padding: 2px 9px;
-  border-radius: 9999px;
-  background: rgba(125, 250, 155, 0.12);
-  border: 1px solid rgba(125, 250, 155, 0.3);
-  color: var(--signal);
-  font-size: 11px;
-  font-weight: 600;
-}
-
-.announce-cta {
-  flex-shrink: 0;
-  white-space: nowrap;
-  color: var(--ink);
-  font-weight: 600;
-  display: inline-flex;
-  align-items: center;
-  gap: 4px;
-}
-
-.announce-close {
-  position: absolute;
-  right: 16px;
-  background: transparent;
-  border: none;
-  color: var(--ink-dim);
-  font-size: 16px;
-  cursor: pointer;
-  line-height: 1;
-  padding: 4px 6px;
-}
-
-.announce-close:hover {
-  color: var(--ink);
-}
-
 /* ---------- Antigravity-style Pill Buttons & Micro-arrows ---------- */
 
 .pill-btn {
@@ -247,8 +179,7 @@ button {
   transition: transform 0.2s var(--ease);
 }
 
-.pill-btn:hover .arrow-right,
-.feature-card:hover .arrow-right {
+.pill-btn:hover .arrow-right {
   transform: translateX(4px);
 }
 
@@ -742,194 +673,6 @@ button {
 
 /* ---------- 4-Card Minimalist Capability Row ---------- */
 
-.section-head-row {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 16px;
-  margin-bottom: 28px;
-  flex-wrap: wrap;
-}
-
-.section-head-row .section-title {
-  margin: 0;
-}
-
-.feature-row {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 18px;
-}
-
-.feature-card {
-  display: flex;
-  flex-direction: column;
-  padding: 0;
-  border-radius: 22px;
-  cursor: pointer;
-  transition: transform 0.24s var(--ease);
-}
-
-.feature-card:hover,
-.feature-card:focus-visible {
-  transform: translateY(-3px);
-}
-
-.feature-visual {
-  position: relative;
-  aspect-ratio: 16 / 10;
-  border-radius: 22px;
-  background: var(--surface);
-  border: 1px solid var(--hairline);
-  margin-bottom: 14px;
-  overflow: hidden;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  transition: border-color 0.24s var(--ease), background-color 0.24s var(--ease), box-shadow 0.24s var(--ease);
-}
-
-.feature-card:hover .feature-visual {
-  background: var(--surface-hover);
-  border-color: var(--hairline-hover);
-  box-shadow: 0 14px 32px rgba(0, 0, 0, 0.45);
-}
-
-.fv-hover-badge {
-  position: absolute;
-  top: 10px;
-  right: 10px;
-  width: 28px;
-  height: 28px;
-  border-radius: 50%;
-  background: rgba(255, 255, 255, 0.08);
-  backdrop-filter: blur(8px);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 13px;
-  color: var(--ink);
-  opacity: 0;
-  transform: scale(0.8);
-  transition: opacity 0.22s var(--ease), transform 0.22s var(--ease);
-}
-
-.feature-card:hover .fv-hover-badge {
-  opacity: 1;
-  transform: scale(1);
-}
-
-.fv-glyph {
-  display: flex;
-  flex-direction: column;
-  gap: 7px;
-  width: 62%;
-}
-
-.fv-bar {
-  height: 8px;
-  border-radius: 9999px;
-  transition: transform 0.28s var(--ease);
-}
-
-.b-clean { width: 100%; background: rgba(255, 255, 255, 0.16); }
-.b-overlay { width: 58%; background: rgba(125, 250, 155, 0.72); }
-.b-merged { width: 84%; background: rgba(116, 184, 255, 0.65); }
-
-.feature-card:hover .b-overlay { transform: translateX(8px); }
-.feature-card:hover .b-merged { transform: translateX(4px); }
-
-.fv-ring-pair {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-}
-
-.fv-ring-pair span {
-  padding: 6px 14px;
-  border-radius: 9999px;
-  font-family: var(--mono);
-  font-size: 12px;
-  font-weight: 600;
-  border: 1px solid var(--hairline-hover);
-  color: var(--ink-muted);
-  transition: border-color 0.24s ease, color 0.24s ease, transform 0.24s var(--ease);
-}
-
-.feature-card:hover .fv-ring-pair span:first-child {
-  color: var(--signal);
-  border-color: rgba(125, 250, 155, 0.45);
-  transform: translateX(-2px);
-}
-
-.feature-card:hover .fv-ring-pair span:last-child {
-  color: var(--ice);
-  border-color: rgba(116, 184, 255, 0.45);
-  transform: translateX(2px);
-}
-
-.fv-workers {
-  display: grid;
-  grid-template-columns: repeat(3, 24px);
-  gap: 8px;
-}
-
-.fv-workers span {
-  height: 10px;
-  border-radius: 9999px;
-  background: rgba(255, 255, 255, 0.14);
-  transition: background-color 0.24s ease, transform 0.24s var(--ease);
-}
-
-.feature-card:hover .fv-workers span:nth-child(odd) {
-  background: rgba(125, 250, 155, 0.75);
-  transform: scaleX(1.15);
-}
-
-.fv-pulse {
-  width: 44px;
-  height: 44px;
-  border-radius: 50%;
-  border: 2px solid rgba(125, 250, 155, 0.55);
-  box-shadow: 0 0 0 8px rgba(125, 250, 155, 0.08);
-  transition: transform 0.28s var(--ease), box-shadow 0.28s var(--ease);
-}
-
-.feature-card:hover .fv-pulse {
-  transform: scale(1.1);
-  box-shadow: 0 0 0 14px rgba(125, 250, 155, 0.14);
-}
-
-.feature-card h3 {
-  margin: 0 0 6px;
-  font-size: 16.5px;
-  font-weight: 600;
-  letter-spacing: -0.015em;
-  color: #ffffff;
-}
-
-.feature-card p {
-  margin: 0 0 10px;
-  font-size: 13.5px;
-  line-height: 1.55;
-  color: var(--ink-muted);
-}
-
-.card-more {
-  margin-top: auto;
-  font-size: 13px;
-  font-weight: 500;
-  color: var(--ink-dim);
-  display: inline-flex;
-  align-items: center;
-  gap: 5px;
-  transition: color 0.18s ease;
-}
-
-.feature-card:hover .card-more {
-  color: var(--signal);
-}
-
 /* ---------- Dual Install Section over Particle Field ---------- */
 
 .install-section {
@@ -1287,6 +1030,29 @@ button {
   box-shadow: 0 12px 28px rgba(0, 0, 0, 0.55);
 }
 
+/* ---------- Dynamic scrolling: reveal on enter ---------- */
+.reveal-enabled .reveal {
+  opacity: 0;
+  transform: translateY(26px);
+  transition: opacity 0.7s var(--ease), transform 0.7s var(--ease);
+}
+
+.reveal-enabled .reveal.is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+.reveal-enabled .reveal-delay-1 {
+  transition-delay: 0.1s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal-enabled .reveal {
+    opacity: 1;
+    transform: none;
+  }
+}
+
 /* ---------- Responsive ---------- */
 
 @media (max-width: 980px) {
@@ -1296,9 +1062,6 @@ button {
     gap: 36px;
   }
 
-  .feature-row {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
 }
 
 @media (max-width: 680px) {
@@ -1306,13 +1069,11 @@ button {
   .topbar-spacer { display: none; }
   .nav { justify-content: flex-start; gap: 2px; }
   .nav a { padding: 6px 10px; font-size: 13px; }
-  .announce-text { font-size: 12px; }
   .hero { padding: 48px 16px 56px; min-height: 0; }
   .section { padding: 48px 16px; }
   .install-section { padding: 56px 16px; }
   .cw-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .cw-cards .game-tile:last-child { display: none; }
-  .feature-row { grid-template-columns: minmax(0, 1fr); }
 }
 
 @media (prefers-reduced-motion: reduce) {

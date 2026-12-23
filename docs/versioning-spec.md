@@ -39,7 +39,7 @@ Every file below **must** stay synchronized with `/VERSION`:
 | `launcher/Cargo.lock` | `[[package]].version` for all 8 local workspace crates | Cargo workspace lockfile parity |
 | `launcher/crates/launcher-tauri/tauri.conf.json` | `.version`, `.bundle.macOS.bundleVersion` | Tauri bundle, DMG, & macOS `CFBundleVersion` metadata |
 | `launcher/packaging/flatpak/io.opensync.launcher.metainfo.xml` | First `<release version="X.Y.Z" date="YYYY-MM-DD" />` | AppStream / Flatpak release metadata |
-| `landing/index.html` | `?v=X.Y.Z` asset queries, `#announce-tag`, `#hero-download-label`, `#launcher-release-pill`, `#footer-releases-label`, fallback asset links & Flatpak command | Instant CDN cache-busting & offline/rate-limit fallback links |
+| `landing/index.html` | `?v=X.Y.Z` asset queries, `#hero-download-label`, `#launcher-release-pill`, `#footer-releases-label`, fallback asset links & Flatpak command | Instant CDN cache-busting & offline/rate-limit fallback links |
 | `landing/js/landing.js` | `activeReleaseTag` (`'vX.Y.Z'`) & `PLAYER_TARGETS` fallback download URLs | Runtime fallback URLs before GitHub API resolves |
 
 ### Rust Workspace Crates Covered by `[workspace.package].version`

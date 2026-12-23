@@ -28,7 +28,6 @@
 
       <nav class="nav" aria-label="Primary">
         <a href="#cabinet">Launcher</a>
-        <a href="#capabilities">Features</a>
         <a href="#install">Install</a>
       </nav>
 
@@ -43,14 +42,6 @@
       </div>
     </div>
 
-    <div class="announce-bar" id="announce-bar">
-      <a class="announce-link" href="#install">
-        <span class="announce-tag" id="announce-tag">v0.4.3</span>
-        <span class="announce-text">OpenSync Launcher now ships for Linux AppImage, Flatpak, Windows .exe, and macOS .dmg</span>
-        <span class="announce-cta">Get packages <span class="arrow-right" aria-hidden="true">&#8594;</span></span>
-      </a>
-      <button type="button" class="announce-close" id="announce-close" aria-label="Dismiss announcement">&times;</button>
-    </div>
   </header>
 
   <main id="top">
@@ -81,7 +72,7 @@
       </div>
     </section>
 
-    <section class="section logos-section" id="built-with" aria-labelledby="built-with-title">
+    <section class="section logos-section reveal" id="built-with" aria-labelledby="built-with-title">
       <p class="logos-eyebrow" id="built-with-title">Made using products of:</p>
       <div class="logos-marquee" role="region" aria-label="Technology partners">
         <div class="logos-track">
@@ -108,7 +99,7 @@
     </section>
 
     <section class="section cabinet-section" id="cabinet">
-      <div class="cabinet-grid">
+      <div class="cabinet-grid reveal">
         <div class="cabinet-copy">
           <h2 class="section-title">One cabinet across every machine</h2>
           <p class="section-lead">Games live on disk as real folders instead of opaque archives. The native Rust and Tauri launcher streams uncompressed files directly to disk and isolates save overlays per player account.</p>
@@ -150,72 +141,11 @@
       </div>
     </section>
 
-    <section class="section capabilities-section" id="capabilities">
-      <div class="section-head-row">
-        <h2 class="section-title">Designed for fast local archives</h2>
-        <a class="pill-btn pill-tonal pill-sm" href="https://github.com/piskevalee-cpu/OpenSync/tree/main/launcher" target="_blank" rel="noopener">
-          <span>View source</span>
-          <span class="arrow-diag" aria-hidden="true">&#8599;</span>
-        </a>
-      </div>
-
-      <div class="feature-row">
-        <article class="feature-card" tabindex="0">
-          <div class="feature-visual fv-diff">
-            <div class="fv-glyph">
-              <span class="fv-bar b-clean"></span>
-              <span class="fv-bar b-overlay"></span>
-              <span class="fv-bar b-merged"></span>
-            </div>
-            <span class="fv-hover-badge" aria-hidden="true">&#8599;</span>
-          </div>
-          <h3>Differential manifests</h3>
-          <p>Downloads merge the shared baseline and your account overlay on the fly without duplicating assets.</p>
-          <span class="card-more">Read spec <span class="arrow-right" aria-hidden="true">&#8594;</span></span>
-        </article>
-
-        <article class="feature-card" tabindex="0">
-          <div class="feature-visual fv-proton">
-            <div class="fv-ring-pair">
-              <span>ELF</span>
-              <span>PE</span>
-            </div>
-            <span class="fv-hover-badge" aria-hidden="true">&#8599;</span>
-          </div>
-          <h3>Native &amp; GE-Proton</h3>
-          <p>Classifies Linux and Windows binaries automatically and installs SHA-512 verified GE-Proton builds.</p>
-          <span class="card-more">Read spec <span class="arrow-right" aria-hidden="true">&#8594;</span></span>
-        </article>
-
-        <article class="feature-card" tabindex="0">
-          <div class="feature-visual fv-upload">
-            <div class="fv-workers">
-              <span></span><span></span><span></span><span></span><span></span><span></span>
-            </div>
-            <span class="fv-hover-badge" aria-hidden="true">&#8599;</span>
-          </div>
-          <h3>Parallel 4 MB uploads</h3>
-          <p>Schedules large files first across six workers with client-side SHA-256 verification per chunk.</p>
-          <span class="card-more">Read spec <span class="arrow-right" aria-hidden="true">&#8594;</span></span>
-        </article>
-
-        <article class="feature-card" tabindex="0">
-          <div class="feature-visual fv-guard">
-            <div class="fv-pulse"></div>
-            <span class="fv-hover-badge" aria-hidden="true">&#8599;</span>
-          </div>
-          <h3>Crash &amp; quit guard</h3>
-          <p>Detects unclean exits on startup, offers immediate save recovery, and drains syncs before quitting.</p>
-          <span class="card-more">Read spec <span class="arrow-right" aria-hidden="true">&#8594;</span></span>
-        </article>
-      </div>
-    </section>
-
     <section class="section install-section" id="install">
       <canvas class="particle-canvas particle-subtle" id="install-particles" aria-hidden="true"></canvas>
 
       <div class="dual-install">
-        <div class="install-track">
+        <div class="install-track reveal">
           <span class="track-pill" id="launcher-release-pill">Desktop Launcher · v0.4.3</span>
           <h2>For players</h2>
           <p>Install the native Linux, macOS, or Windows client and connect to any server on your network.</p>
@@ -244,7 +174,7 @@
           </div>
         </div>
 
-        <div class="install-track">
+        <div class="install-track reveal reveal-delay-1">
           <span class="track-pill">Self-Hosted Server · Node 22.13+</span>
           <h2>For hosts</h2>
           <p>Run the Node, Express, and SQLite archive server on Linux, macOS, or Docker in seconds.</p>
@@ -263,7 +193,7 @@
       </div>
     </section>
 
-    <section class="section contributors-section" id="contributors" aria-labelledby="contributors-title">
+    <section class="section contributors-section reveal" id="contributors" aria-labelledby="contributors-title">
       <div class="contributors-head">
         <h2 class="section-title" id="contributors-title">Thank you to all contributors</h2>
         <p class="section-lead contributors-lead">OpenSync and OpenSync Launcher are built together with contributors improving self-hosted preservation across Linux, Windows, and macOS.</p>

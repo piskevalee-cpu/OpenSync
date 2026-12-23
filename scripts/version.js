@@ -168,7 +168,6 @@ export function collectVersionMismatches() {
   const expectedHtmlChecks = [
     ['landing/index.html (css cachebuster)', `css/landing.css?v=${rootRaw}`],
     ['landing/index.html (js cachebuster)', `js/landing.js?v=${rootRaw}`],
-    ['landing/index.html (#announce-tag)', `id="announce-tag">v${rootRaw}<`],
     ['landing/index.html (#hero-download-label)', `id="hero-download-label">Download v${rootRaw}<`],
     ['landing/index.html (#launcher-release-pill)', `id="launcher-release-pill">Desktop Launcher · v${rootRaw}<`],
     ['landing/index.html (#footer-releases-label)', `id="footer-releases-label">v${rootRaw} releases<`],
@@ -207,7 +206,6 @@ function updateLandingFiles(nextVer) {
   html = html
     .replace(/(href="css\/landing\.css\?v=)[^"]+(")/g, `$1${nextVer}$2`)
     .replace(/(src="js\/landing\.js\?v=)[^"]+(")/g, `$1${nextVer}$2`)
-    .replace(/(id="announce-tag">)v[^<]+(<)/g, `$1v${nextVer}$2`)
     .replace(/(id="hero-download-label">)Download v[^<]+(<)/g, `$1Download v${nextVer}$2`)
     .replace(/(id="launcher-release-pill">)Desktop Launcher · v[^<]+(<)/g, `$1Desktop Launcher · v${nextVer}$2`)
     .replace(/(id="footer-releases-label">)v[^< ]+ releases(<)/g, `$1v${nextVer} releases$2`)

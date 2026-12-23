@@ -342,47 +342,36 @@ textarea {
 
 /* ---------- badges, pills & toggle chips ---------- */
 
+/* Status labels are plain text, never pills (see AGENTS.md). */
 .badge {
   display: inline-flex;
   align-items: center;
   gap: 5px;
-  padding: 3px 10px;
-  border-radius: var(--pill);
-  font-size: 11px;
-  font-weight: 700;
-  letter-spacing: 0.02em;
-  border: 1px solid var(--hairline);
-  background: var(--tonal);
+  font-size: 11.5px;
+  font-weight: 500;
+  color: var(--muted);
   line-height: 1.45;
   white-space: nowrap;
 }
 
 .badge-admin {
-  color: #CBD2DC;
-  background: rgba(255, 255, 255, 0.06);
-  border: 1px solid rgba(255, 255, 255, 0.14);
-  font-size: 11px;
+  color: var(--muted);
+  font-size: 11.5px;
   font-weight: 500;
-  letter-spacing: 0.01em;
 }
 
 .badge-processing {
-  color: var(--warn);
-  border-color: rgba(255, 209, 102, 0.3);
-  background: var(--warn-dim);
+  color: var(--fg);
+  font-weight: 600;
 }
 
 .badge-ready {
-  color: var(--accent);
-  border-color: rgba(125, 250, 155, 0.3);
-  background: var(--accent-dim);
+  color: var(--fg);
+  font-weight: 600;
 }
 
 .badge-synced {
-  color: var(--info);
-  border-color: rgba(125, 184, 255, 0.3);
-  background: var(--info-dim);
-  animation: badge-pop 0.25s var(--ease);
+  color: var(--muted);
 }
 
 @keyframes badge-pop {
@@ -1188,8 +1177,9 @@ body.is-scrolling .card.steam-card {
   top: 10px;
   left: 10px;
   z-index: 4;
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
+  color: #FFFFFF;
+  font-weight: 600;
+  text-shadow: 0 1px 10px rgba(0, 0, 0, 0.85), 0 0 2px rgba(0, 0, 0, 0.6);
 }
 
 /* Frosted glass footer floating over the bottom of the cover */
@@ -1819,7 +1809,6 @@ table.tbl {
 .toast {
   background: var(--elevated);
   border: 1px solid var(--hairline);
-  border-left: 2px solid var(--accent);
   border-radius: var(--frame-sm);
   padding: 11px 15px;
   font-size: 13px;
@@ -1835,8 +1824,9 @@ table.tbl {
   transform: translateY(6px);
 }
 
-.toast.error { border-left-color: var(--danger); }
-.toast.warn { border-left-color: var(--warn); }
+/* Toast kinds carry no colored bar/border — the words say it (see AGENTS.md). */
+.toast.error,
+.toast.warn { border-color: var(--hairline); }
 
 @keyframes slidein {
   from { opacity: 0; transform: translateY(6px); }
@@ -2040,22 +2030,18 @@ table.tbl {
   80% { transform: rotate(4deg); }
 }
 
+/* Unread count is a bare number, never a colored pill (see AGENTS.md). */
 .notif-badge {
   position: absolute;
-  top: -2px;
-  right: -4px;
-  min-width: 16px;
-  height: 16px;
-  padding: 0 4px;
-  border-radius: var(--pill);
-  background: var(--accent);
-  color: var(--primary-ink);
-  font-size: 10px;
+  top: -4px;
+  right: -6px;
+  color: var(--fg);
+  font-size: 10.5px;
   font-weight: 700;
-  line-height: 16px;
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
   text-align: center;
   pointer-events: none;
-  animation: badge-pop 0.25s var(--ease);
 }
 
 .notif-drop {
@@ -2114,14 +2100,15 @@ table.tbl {
   text-decoration: none;
 }
 
-.notif-unread::before {
-  content: "";
-  position: absolute;
-  left: 0;
-  top: 0;
-  bottom: 0;
-  width: 3px;
-  background: var(--accent);
+/* Unread is told by title weight/color alone — no status bar (see AGENTS.md). */
+.notif-item .notif-title {
+  color: var(--muted);
+  font-weight: 500;
+}
+
+.notif-item.notif-unread .notif-title {
+  color: var(--fg);
+  font-weight: 600;
 }
 
 .notif-title {

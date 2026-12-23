@@ -13,15 +13,6 @@
     setTimeout(() => item.remove(), 2400);
   }
 
-  // Dismiss announcement bar
-  const announceClose = document.getElementById('announce-close');
-  if (announceClose) {
-    announceClose.addEventListener('click', () => {
-      const bar = document.getElementById('announce-bar');
-      if (bar) bar.hidden = true;
-    });
-  }
-
   let pulseBoost = 0;
 
   // Antigravity-inspired directional orbital particle field
@@ -394,8 +385,6 @@
         activeReleaseTag = release.tag_name;
         const badge = document.getElementById('launcher-release-pill');
         if (badge) badge.textContent = `Desktop Launcher · ${release.tag_name}`;
-        const announceTag = document.getElementById('announce-tag');
-        if (announceTag) announceTag.textContent = release.tag_name;
         syncHeroLabel();
         const footerLabel = document.getElementById('footer-releases-label');
         if (footerLabel) footerLabel.textContent = `${release.tag_name} releases`;
@@ -575,14 +564,6 @@
     });
   });
 
-  // Feature cards jump cleanly or copy quick context
-  document.querySelectorAll('.feature-card').forEach((card) => {
-    card.addEventListener('click', () => {
-      const heading = card.querySelector('h3')?.textContent || 'Feature';
-      toast(`${heading} — built into OpenSync ${activeReleaseTag}`);
-    });
-  });
-
   // Clipboard copy buttons
   document.querySelectorAll('.copy-pill').forEach((btn) => {
     btn.addEventListener('click', async () => {
@@ -598,4 +579,41 @@
       }
     });
   });
+
+  // ---------- Dynamic scrolling: reveal-on-scroll + hero parallax ----------
+  if (!reducedMotion && 'IntersectionObserver' in window) {
+    const revealEls = document.querySelectorAll('.reveal');
+    if (revealEls.length) {
+      document.documentElement.classList.add('reveal-enabled');
+      const revealObserver = new IntersectionObserver((entries) => {
+        for (const entry of entries) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+            revealObserver.unobserve(entry.target);
+          }
+        }
+      }, { threshold: 0.12, rootMargin: '0px 0px -8% 0px' });
+      revealEls.forEach((el) => revealObserver.observe(el));
+    }
+
+    const heroInner = document.querySelector('.hero-inner');
+    const hero = document.getElementById('hero');
+    if (heroInner && hero) {
+      let ticking = false;
+      const applyParallax = () => {
+        ticking = false;
+        const y = window.scrollY || 0;
+        if (y > hero.offsetHeight * 1.2) return;
+        heroInner.style.transform = `translate3d(0, ${(y * 0.16).toFixed(1)}px, 0)`;
+        heroInner.style.opacity = String(Math.max(0.25, 1 - y / (hero.offsetHeight * 1.35)).toFixed(3));
+      };
+      window.addEventListener('scroll', () => {
+        if (!ticking) {
+          ticking = true;
+          window.requestAnimationFrame(applyParallax);
+        }
+      }, { passive: true });
+      applyParallax();
+    }
+  }
 })();
