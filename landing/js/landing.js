@@ -271,15 +271,14 @@
       other.classList.toggle('is-active', active);
       other.setAttribute('aria-selected', String(active));
     });
-    syncPlayerDownload(chosen);
   }
 
-  // Platform tabs only select (like the host tabs); the version pill by the
-  // "For players" heading carries the actual link for the selected package.
-  function syncPlayerDownload(activeKey) {
-    const entry = PLAYER_TARGETS[activeKey] || PLAYER_TARGETS.appimage;
-    const btn = document.getElementById('player-download-btn');
-    if (btn) btn.href = entry.url;
+  // Platform pills are the download links themselves (hover fills them green).
+  function syncPlayerLinks() {
+    document.querySelectorAll('.player-tabs .mode-pill').forEach((link) => {
+      const target = PLAYER_TARGETS[link.dataset.player];
+      if (target) link.href = target.url;
+    });
   }
 
   function detectMacArmGpuHint() {
@@ -370,22 +369,23 @@
       const footerLink = document.getElementById('footer-releases-link');
       if (footerLink && release.html_url) footerLink.href = release.html_url;
       latestResolved = true;
-      syncPlayerDownload(activePlayerKey);
+      syncPlayerLinks();
     } catch (_) {
       /* fallback URLs already configured */
     }
   })();
 
-  syncPlayerDownload('appimage');
+  syncPlayerLinks();
   detectRecommendedPlayer().then(applyRecommendation);
 
   document.querySelectorAll('.player-tabs .mode-pill').forEach((tab) => {
     tab.addEventListener('click', async () => {
       userPickedPlayerTab = true;
-      const key = tab.dataset.player || 'appimage';
-      activatePlayerTab(key);
-      if (!latestResolved) await resolveLatestRelease;
-      syncPlayerDownload(key);
+      activatePlayerTab(tab.dataset.player || 'appimage');
+      if (!latestResolved) {
+        await resolveLatestRelease;
+        syncPlayerLinks();
+      }
     });
   });
 
