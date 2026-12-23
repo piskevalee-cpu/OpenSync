@@ -169,13 +169,11 @@ export function collectVersionMismatches() {
     ['landing/index.html (css cachebuster)', `css/landing.css?v=${rootRaw}`],
     ['landing/index.html (js cachebuster)', `js/landing.js?v=${rootRaw}`],
     ['landing/index.html (#hero-download-label)', `id="hero-download-label">Download v${rootRaw}<`],
-    ['landing/index.html (#launcher-release-pill)', `id="launcher-release-pill">Desktop Launcher · v${rootRaw}<`],
+    ['landing/index.html (#launcher-release-pill)', `id="launcher-release-pill">v${rootRaw}<`],
     ['landing/index.html (#footer-releases-label)', `id="footer-releases-label">v${rootRaw} releases<`],
-    ['landing/index.html (flatpak asset URL)', `/releases/download/v${rootRaw}/OpenSync_Launcher_${rootRaw}_amd64.flatpak`],
+    // Only the green download button's href sits in the HTML; the other
+    // platform URLs live in landing.js PLAYER_TARGETS (checked below).
     ['landing/index.html (appimage asset URL)', `/releases/download/v${rootRaw}/OpenSync_Launcher_${rootRaw}_amd64.AppImage`],
-    ['landing/index.html (windows asset URL)', `/releases/download/v${rootRaw}/OpenSync_Launcher_${rootRaw}_x64.exe`],
-    ['landing/index.html (macOS arm64 asset URL)', `/releases/download/v${rootRaw}/OpenSync_Launcher_${rootRaw}_aarch64.dmg`],
-    ['landing/index.html (macOS x86_64 asset URL)', `/releases/download/v${rootRaw}/OpenSync_Launcher_${rootRaw}_x86_64.dmg`],
   ];
   for (const [label, needle] of expectedHtmlChecks) {
     if (!landingHtml.includes(needle)) {
@@ -207,7 +205,7 @@ function updateLandingFiles(nextVer) {
     .replace(/(href="css\/landing\.css\?v=)[^"]+(")/g, `$1${nextVer}$2`)
     .replace(/(src="js\/landing\.js\?v=)[^"]+(")/g, `$1${nextVer}$2`)
     .replace(/(id="hero-download-label">)Download v[^<]+(<)/g, `$1Download v${nextVer}$2`)
-    .replace(/(id="launcher-release-pill">)Desktop Launcher · v[^<]+(<)/g, `$1Desktop Launcher · v${nextVer}$2`)
+    .replace(/(id="launcher-release-pill">)v[^<]+(<)/g, `$1v${nextVer}$2`)
     .replace(/(id="footer-releases-label">)v[^< ]+ releases(<)/g, `$1v${nextVer} releases$2`)
     .replace(/(\/releases\/download\/)v[0-9]+\.[0-9]+\.[0-9]+(?:-[0-9A-Za-z.-]+)?(\/OpenSync_Launcher_)[0-9]+\.[0-9]+\.[0-9]+(?:-[0-9A-Za-z.-]+)?(_)/g, `$1v${nextVer}$2${nextVer}$3`);
   writeRel('landing/index.html', html);

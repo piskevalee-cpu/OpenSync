@@ -308,7 +308,6 @@ button {
   min-width: 0;
 }
 
-.mode-pills,
 .player-tabs,
 .server-tabs {
   width: 100%;
@@ -353,7 +352,7 @@ button {
 }
 
 .mode-pill.is-recommended {
-  border-color: rgba(125, 250, 155, 0.28);
+  border-color: var(--hairline-hover);
 }
 
 .mode-pill.is-recommended::before {
@@ -362,14 +361,15 @@ button {
   width: 6px;
   height: 6px;
   border-radius: 50%;
-  background: var(--signal);
+  background: #ffffff;
   flex-shrink: 0;
 }
 
+/* Active tab is plain ink on tonal — never a green glyph (see AGENTS.md). */
 .mode-pill.is-active {
-  background: rgba(125, 250, 155, 0.13);
-  border-color: rgba(125, 250, 155, 0.45);
-  color: var(--signal);
+  background: var(--pill-tonal-hover);
+  border-color: var(--hairline-hover);
+  color: var(--ink);
 }
 
 .mode-caption {
@@ -441,12 +441,12 @@ button {
   width: 6px;
   height: 6px;
   border-radius: 50%;
-  background: var(--signal);
+  background: #ffffff;
 }
 
 .cw-badge.is-syncing {
-  color: var(--signal);
-  border-color: rgba(125, 250, 155, 0.45);
+  color: var(--ink);
+  border-color: var(--hairline-hover);
 }
 
 .cw-user {
@@ -554,20 +554,16 @@ button {
   border-radius: 9999px;
   font-size: 10.5px;
   font-weight: 600;
-  color: var(--signal);
-  background: rgba(9, 14, 11, 0.78);
-  border: 1px solid rgba(125, 250, 155, 0.35);
+  color: #ffffff;
+  background: rgba(9, 10, 13, 0.78);
+  border: 1px solid var(--hairline);
   backdrop-filter: blur(8px);
 }
 
-.tile-chip.chip-blue {
-  color: var(--ice);
-  border-color: rgba(116, 184, 255, 0.38);
-}
-
+.tile-chip.chip-blue,
 .tile-chip.chip-amber {
-  color: var(--amber);
-  border-color: rgba(255, 209, 102, 0.38);
+  color: #ffffff;
+  border-color: var(--hairline);
 }
 
 .tile-play {
@@ -644,7 +640,7 @@ button {
 }
 
 .game-tile:hover .tile-meta strong {
-  color: var(--signal);
+  color: #ffffff;
 }
 
 .tile-meta span {
@@ -667,7 +663,7 @@ button {
 
 .cw-metric {
   font-family: var(--mono);
-  color: var(--signal);
+  color: var(--ink);
   font-weight: 600;
 }
 
@@ -701,15 +697,55 @@ button {
   align-items: flex-start;
 }
 
-.track-pill {
-  padding: 4px 12px;
-  border-radius: 9999px;
-  background: var(--pill-tonal);
-  border: 1px solid var(--hairline);
-  font-size: 12px;
+/* Release version sits beside the heading as a quiet grey note — no pill. */
+.version-note {
+  font-size: 0.44em;
   font-weight: 500;
-  color: var(--ink-muted);
-  margin-bottom: 16px;
+  letter-spacing: 0.01em;
+  color: var(--ink-dim);
+  margin-left: 12px;
+  vertical-align: middle;
+  font-variant-numeric: tabular-nums;
+}
+
+/* The one sanctioned green surface: the primary download button itself. */
+.player-download-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 4px;
+  padding: 14px 26px;
+  border-radius: 14px;
+  background: var(--signal);
+  color: #0a140d;
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  transition: transform 0.18s var(--ease), filter 0.18s var(--ease);
+}
+
+.player-download-btn:hover {
+  filter: brightness(1.07);
+  transform: translateY(-1px);
+}
+
+.player-download-btn:active {
+  transform: translateY(0) scale(0.99);
+}
+
+.player-download-btn.is-switching {
+  animation: player-btn-in 0.35s var(--ease);
+}
+
+@keyframes player-btn-in {
+  from {
+    opacity: 0.3;
+    transform: translateY(5px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
 }
 
 .install-track h2 {

@@ -143,25 +143,6 @@
   initParticleCanvas(document.getElementById('hero-particles'), true);
   initParticleCanvas(document.getElementById('install-particles'), false);
 
-  // Showcase mode pills & cabinet play simulation
-  const MODE_COPY = {
-    sync: 'Exits trigger SHA-256 hashing against the clean manifest and upload only modified save chunks. Offline queues flush automatically on reconnect.',
-    stream: 'OpenSync streams uncompressed STORE archives directly to disk with inline SHA-256 verification and zero temporary zip files.',
-    recovery: 'Live sessions persist in SQLite while a game runs. After a force-quit, the next launch inspects unsynced local changes and offers one-click recovery.',
-  };
-
-  document.querySelectorAll('.mode-pills .mode-pill').forEach((btn) => {
-    btn.addEventListener('click', () => {
-      document.querySelectorAll('.mode-pills .mode-pill').forEach((other) => {
-        const active = other === btn;
-        other.classList.toggle('is-active', active);
-        other.setAttribute('aria-selected', String(active));
-      });
-      const caption = document.getElementById('mode-caption');
-      if (caption) caption.textContent = MODE_COPY[btn.dataset.mode] || MODE_COPY.sync;
-    });
-  });
-
   // Exact WebUI 3D Steam capsule tilt + acrylic sheen sweep
   function attachSteamTilt(el) {
     const MAX_TILT_X = 7;
@@ -229,37 +210,37 @@
     flatpak: {
       suffix: 'amd64.flatpak',
       heroLabel: 'Download for Linux',
+      formatLabel: 'Download for Linux · Flatpak',
       proposal: 'Detected Linux · Flatpak recommended (Appimage also available)',
       url: 'https://github.com/piskevalee-cpu/OpenSync/releases/download/v0.5.0/OpenSync_Launcher_0.5.0_amd64.flatpak',
-      cmd: (url) => `curl -fSL ${url} -o /tmp/opensync.flatpak && flatpak install --user -y /tmp/opensync.flatpak && flatpak run io.opensync.launcher`,
     },
     appimage: {
       suffix: 'amd64.AppImage',
       heroLabel: 'Download for Linux',
+      formatLabel: 'Download for Linux · AppImage',
       proposal: 'Detected Linux · Portable AppImage',
       url: 'https://github.com/piskevalee-cpu/OpenSync/releases/download/v0.5.0/OpenSync_Launcher_0.5.0_amd64.AppImage',
-      cmd: (url) => `curl -fSL ${url} -o OpenSync_Launcher.AppImage && chmod +x OpenSync_Launcher.AppImage && ./OpenSync_Launcher.AppImage`,
     },
     windows: {
       suffix: 'x64.exe',
       heroLabel: 'Download for Windows',
+      formatLabel: 'Download for Windows',
       proposal: 'Detected Windows · x64 installer recommended',
       url: 'https://github.com/piskevalee-cpu/OpenSync/releases/download/v0.5.0/OpenSync_Launcher_0.5.0_x64.exe',
-      cmd: (url) => `irm ${url} -OutFile OpenSync_Launcher.exe; .\\OpenSync_Launcher.exe`,
     },
     'macos-arm64': {
       suffix: 'aarch64.dmg',
       heroLabel: 'Download for macOS',
+      formatLabel: 'Download for macOS (Apple Silicon)',
       proposal: 'Detected macOS (Apple Silicon) · .dmg recommended',
       url: 'https://github.com/piskevalee-cpu/OpenSync/releases/download/v0.5.0/OpenSync_Launcher_0.5.0_aarch64.dmg',
-      cmd: (url) => `curl -fSL ${url} -o ~/Downloads/OpenSync_Launcher.dmg && open ~/Downloads/OpenSync_Launcher.dmg`,
     },
     'macos-x64': {
       suffix: 'x86_64.dmg',
       heroLabel: 'Download for macOS (Intel)',
+      formatLabel: 'Download for macOS (Intel)',
       proposal: 'Detected macOS (Intel) · .dmg recommended',
       url: 'https://github.com/piskevalee-cpu/OpenSync/releases/download/v0.5.0/OpenSync_Launcher_0.5.0_x86_64.dmg',
-      cmd: (url) => `curl -fSL ${url} -o ~/Downloads/OpenSync_Launcher.dmg && open ~/Downloads/OpenSync_Launcher.dmg`,
     },
   };
 
@@ -291,17 +272,23 @@
       other.setAttribute('aria-selected', String(active));
       other.classList.toggle('is-recommended', Boolean(recommendedPlayerKey && other.dataset.player === recommendedPlayerKey));
     });
-    syncPlayerCommand(chosen);
+    syncPlayerDownload(chosen);
   }
 
-  function syncPlayerCommand(activeKey) {
+  // Platform tabs only select (like the host tabs); the green download
+  // button below them carries the actual link for the selected package.
+  function syncPlayerDownload(activeKey) {
     const entry = PLAYER_TARGETS[activeKey] || PLAYER_TARGETS.appimage;
-    const codeEl = document.getElementById('cmd-player');
-    if (codeEl) codeEl.textContent = entry.cmd(entry.url);
-    document.querySelectorAll('.player-tabs .mode-pill').forEach((link) => {
-      const target = PLAYER_TARGETS[link.dataset.player];
-      if (target) link.href = target.url;
-    });
+    const btn = document.getElementById('player-download-btn');
+    if (!btn) return;
+    btn.href = entry.url;
+    const label = document.getElementById('player-download-label');
+    if (label) label.textContent = entry.formatLabel || entry.heroLabel;
+    if (!reducedMotion) {
+      btn.classList.remove('is-switching');
+      void btn.offsetWidth;
+      btn.classList.add('is-switching');
+    }
   }
 
   function detectMacArmGpuHint() {
@@ -384,7 +371,7 @@
       if (release.tag_name) {
         activeReleaseTag = release.tag_name;
         const badge = document.getElementById('launcher-release-pill');
-        if (badge) badge.textContent = `Desktop Launcher · ${release.tag_name}`;
+        if (badge) badge.textContent = release.tag_name;
         syncHeroLabel();
         const footerLabel = document.getElementById('footer-releases-label');
         if (footerLabel) footerLabel.textContent = `${release.tag_name} releases`;
@@ -392,30 +379,22 @@
       const footerLink = document.getElementById('footer-releases-link');
       if (footerLink && release.html_url) footerLink.href = release.html_url;
       latestResolved = true;
-      syncPlayerCommand(activePlayerKey);
+      syncPlayerDownload(activePlayerKey);
     } catch (_) {
       /* fallback URLs already configured */
     }
   })();
 
-  syncPlayerCommand('appimage');
+  syncPlayerDownload('appimage');
   detectRecommendedPlayer().then(applyRecommendation);
 
   document.querySelectorAll('.player-tabs .mode-pill').forEach((tab) => {
-    tab.addEventListener('click', async (e) => {
-      e.preventDefault();
+    tab.addEventListener('click', async () => {
       userPickedPlayerTab = true;
-      const key = tab.dataset.player || 'flatpak';
+      const key = tab.dataset.player || 'appimage';
       activatePlayerTab(key);
       if (!latestResolved) await resolveLatestRelease;
-      const target = PLAYER_TARGETS[key] || PLAYER_TARGETS.flatpak;
-      const a = document.createElement('a');
-      a.href = target.url;
-      a.download = '';
-      a.rel = 'noopener';
-      document.body.appendChild(a);
-      a.click();
-      a.remove();
+      syncPlayerDownload(key);
     });
   });
 
