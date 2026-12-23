@@ -59,8 +59,8 @@ button {
 }
 
 ::selection {
-  background: var(--signal);
-  color: #0a140d;
+  background: rgba(125, 250, 155, 0.28);
+  color: var(--ink);
 }
 
 /* ---------- Header & Release Strip ---------- */
@@ -106,13 +106,6 @@ button {
 .nav a:hover {
   color: var(--ink);
   background: rgba(255, 255, 255, 0.06);
-}
-
-.topbar-actions {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
 }
 
 /* ---------- Antigravity-style Pill Buttons & Micro-arrows ---------- */
