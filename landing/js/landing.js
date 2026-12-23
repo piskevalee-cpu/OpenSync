@@ -270,25 +270,16 @@
       const active = other.dataset.player === chosen;
       other.classList.toggle('is-active', active);
       other.setAttribute('aria-selected', String(active));
-      other.classList.toggle('is-recommended', Boolean(recommendedPlayerKey && other.dataset.player === recommendedPlayerKey));
     });
     syncPlayerDownload(chosen);
   }
 
-  // Platform tabs only select (like the host tabs); the green download
-  // button below them carries the actual link for the selected package.
+  // Platform tabs only select (like the host tabs); the version pill by the
+  // "For players" heading carries the actual link for the selected package.
   function syncPlayerDownload(activeKey) {
     const entry = PLAYER_TARGETS[activeKey] || PLAYER_TARGETS.appimage;
     const btn = document.getElementById('player-download-btn');
-    if (!btn) return;
-    btn.href = entry.url;
-    const label = document.getElementById('player-download-label');
-    if (label) label.textContent = entry.formatLabel || entry.heroLabel;
-    if (!reducedMotion) {
-      btn.classList.remove('is-switching');
-      void btn.offsetWidth;
-      btn.classList.add('is-switching');
-    }
+    if (btn) btn.href = entry.url;
   }
 
   function detectMacArmGpuHint() {
