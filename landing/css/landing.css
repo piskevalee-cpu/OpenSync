@@ -59,7 +59,7 @@ button {
 }
 
 ::selection {
-  background: rgba(125, 250, 155, 0.28);
+  background: rgba(125, 250, 155, 0.45);
   color: var(--ink);
 }
 
@@ -106,6 +106,19 @@ button {
 .nav a:hover {
   color: var(--ink);
   background: rgba(255, 255, 255, 0.06);
+}
+
+/* GitHub is the one small white pill in the header. */
+.nav a.nav-github-pill {
+  background: var(--pill-solid);
+  color: var(--pill-solid-ink);
+  font-weight: 600;
+  padding: 6px 14px;
+}
+
+.nav a.nav-github-pill:hover {
+  background: #ffffff;
+  color: var(--pill-solid-ink);
 }
 
 /* ---------- Antigravity-style Pill Buttons & Micro-arrows ---------- */
