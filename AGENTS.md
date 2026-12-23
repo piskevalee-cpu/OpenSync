@@ -16,6 +16,8 @@ cd launcher && cargo test        # launcher Rust workspace tests
 cd launcher && cargo run -p launcher-tauri   # needs WebKitGTK/GTK3 dev libs (launcher/README.md)
 ```
 
+- **Clear the Cargo cache after compiling**: once a release build / AppImage packaging run is done, run `cargo clean` in `launcher/` (removes the multi-GB `launcher/target/`) — rebuilds are reproducible from `Cargo.lock`, so the cache is never worth keeping. Leave the `~/.cargo` registry/toolchain alone unless explicitly asked. Never `cargo clean` while a build is running.
+
 Env: `PORT` (3000), `HOST` (0.0.0.0), `OPENSYNC_STORAGE` (./storage), `OPENSYNC_SECRET`.
 Lint rule: no `console.log`/`console.debug` in non-CLI files; use `console.error` server-side. Exempt: `server/index.js`, `server/db.js`, `scripts/*`.
 
